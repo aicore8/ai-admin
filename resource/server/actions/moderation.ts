@@ -60,16 +60,25 @@ const invisible = new PlayerMap<true>({
 });
 const holding = () => god.size + invisible.size > 0;
 
+/** Still allowed: the panel's admin ACE (menu) or the command's own ACE (`/god`, `/invisible`). */
+const mayKeep = (source: number, name: "god" | "invisible") =>
+  IsPlayerAceAllowed(String(source), ADMIN.ace) ||
+  IsPlayerAceAllowed(String(source), `command.${name}`);
+
 /** An admin whose rank was taken away loses god mode and invisibility (checked every 5 s while someone has one). */
 const rankJob = every(
   5000,
   () => {
-    for (const source of new Set([...god.keys(), ...invisible.keys()]))
-      if (!IsPlayerAceAllowed(String(source), ADMIN.ace)) {
-        if (god.delete(source)) emitNet(EVENTS.god, source, false);
-        if (invisible.delete(source)) emitNet(EVENTS.invisible, source, false);
-        actionLog("god / invisible ended: no longer an admin", source);
-      }
+    for (const [map, name] of [
+      [god, "god"],
+      [invisible, "invisible"],
+    ] as const)
+      for (const source of map.keys())
+        if (!mayKeep(source, name)) {
+          map.delete(source);
+          emitNet(EVENTS[name], source, false);
+          actionLog(`${name} ended: no longer allowed`, source);
+        }
     rankJob.set(holding());
   },
   { active: false, name: "admin rank check" },
