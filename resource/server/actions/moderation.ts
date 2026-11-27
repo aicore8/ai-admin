@@ -6,6 +6,7 @@ import {
   PlayerMap,
 } from "@aicore8/lib/server";
 import { Locale } from "common";
+import { ADMIN } from "@aicore8/shared";
 import { EVENTS, type TeleportPoint } from "common/admin";
 import { actionLog } from "../actionLog";
 import { pos } from "./position";
@@ -53,8 +54,26 @@ const hold = every(
   },
   { active: false, name: "admin freeze" },
 );
-const god = new PlayerMap<true>();
-const invisible = new PlayerMap<true>();
+const god = new PlayerMap<true>({ onDrop: () => rankJob.set(holding()) });
+const invisible = new PlayerMap<true>({
+  onDrop: () => rankJob.set(holding()),
+});
+const holding = () => god.size + invisible.size > 0;
+
+/** An admin whose rank was taken away loses god mode and invisibility (checked every 5 s while someone has one). */
+const rankJob = every(
+  5000,
+  () => {
+    for (const source of new Set([...god.keys(), ...invisible.keys()]))
+      if (!IsPlayerAceAllowed(String(source), ADMIN.ace)) {
+        if (god.delete(source)) emitNet(EVENTS.god, source, false);
+        if (invisible.delete(source)) emitNet(EVENTS.invisible, source, false);
+        actionLog("god / invisible ended: no longer an admin", source);
+      }
+    rankJob.set(holding());
+  },
+  { active: false, name: "admin rank check" },
+);
 /** Where each player stood before the last admin teleport that moved them. */
 const before = new PlayerMap<TeleportPoint>();
 
@@ -96,6 +115,7 @@ export const moderationActions = {
 
   god(source: number): Result {
     const on = toggle(god, source);
+    rankJob.set(holding());
     emitNet(EVENTS.god, source, on);
     actionLog(on ? "god mode on" : "god mode off", source);
     return null;
@@ -103,6 +123,7 @@ export const moderationActions = {
 
   invisible(source: number): Result {
     const on = toggle(invisible, source);
+    rankJob.set(holding());
     emitNet(EVENTS.invisible, source, on);
     actionLog(on ? "invisible on" : "invisible off", source);
     return null;
