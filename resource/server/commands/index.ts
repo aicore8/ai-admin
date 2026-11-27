@@ -7,3 +7,4 @@ import "./world";
 import "./items";
 import "./characters";
 import "./entities";
+import "./moderation";

@@ -343,5 +343,20 @@
   "ERR_ADMINCAR_OWNED": "This vehicle is already owned.",
   "ERR_ADMINCAR_PLATE": "This vehicle's plate already belongs to an owned vehicle.",
   "ERR_ADMINCAR_READ": "The vehicle could not be read.",
-  "ERR_ADMINCAR": "The vehicle could not be saved."
+  "ERR_ADMINCAR": "The vehicle could not be saved.",
+  "COMMAND_FREEZE": "Freeze or unfreeze a player in place",
+  "COMMAND_GOD": "Turn god mode on or off for yourself",
+  "COMMAND_INVISIBLE": "Turn invisibility on or off for yourself",
+  "COMMAND_TPBACK": "Go back to where you stood before your last admin teleport",
+  "COMMAND_SENDBACK": "Send a player back to where they stood before they were brought",
+  "MENU_SENDBACK": "Send back",
+  "MENU_FREEZE_PLAYER": "Freeze / unfreeze",
+  "MENU_GOD": "God mode on / off",
+  "MENU_INVISIBLE": "Invisible on / off",
+  "MENU_TPBACK": "Back to the last spot",
+  "NOTIFY_FROZEN": "An admin froze you in place.",
+  "NOTIFY_UNFROZEN": "You can move again.",
+  "NOTIFY_FROZE": "Player {0} is frozen.",
+  "NOTIFY_UNFROZE": "Player {0} can move again.",
+  "ERR_NO_BACK": "There is no earlier spot to go back to."
 }

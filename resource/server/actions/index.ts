@@ -6,6 +6,7 @@ import { fuelActions } from "./fuel";
 import { healthActions } from "./health";
 import { itemActions } from "./items";
 import { messageActions } from "./messages";
+import { moderationActions } from "./moderation";
 import { teleportActions } from "./teleport";
 import { vehicleActions } from "./vehicles";
 
@@ -21,4 +22,5 @@ export const actions = {
   ...characterActions,
   ...entityActions,
   ...fuelActions,
+  ...moderationActions,
 };

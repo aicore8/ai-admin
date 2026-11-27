@@ -4,3 +4,4 @@ import "./noclip";
 import "./warning";
 import "./coords";
 import "./adminCar";
+import "./moderation";

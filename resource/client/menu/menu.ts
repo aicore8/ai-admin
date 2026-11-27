@@ -56,6 +56,8 @@ export async function giveItem(target: number | null): Promise<void> {
 const PLAYER_ACTIONS = [
   { id: "goto", icon: "location-dot", label: "MENU_GOTO" },
   { id: "bring", icon: "hand-pointer", label: "MENU_BRING" },
+  { id: "sendback", icon: "clock-rotate-left", label: "MENU_SENDBACK" },
+  { id: "freezePlayer", icon: "snowflake", label: "MENU_FREEZE_PLAYER" },
   { id: "heal", icon: "heart-pulse", label: "MENU_HEAL" },
   { id: "revive", icon: "user", label: "MENU_REVIVE" },
   { id: "item", icon: "box", label: "MENU_GIVE_ITEM" },
@@ -137,6 +139,9 @@ export async function openMenu(): Promise<void> {
       },
       { id: "heal", label: Locale("MENU_HEAL_SELF"), icon: "heart-pulse" },
       { id: "revive", label: Locale("MENU_REVIVE_SELF"), icon: "user" },
+      { id: "god", label: Locale("MENU_GOD"), icon: "shield" },
+      { id: "invisible", label: Locale("MENU_INVISIBLE"), icon: "mask" },
+      { id: "tpback", label: Locale("MENU_TPBACK"), icon: "clock-rotate-left" },
       { id: "car", label: Locale("MENU_CAR"), icon: "car" },
       { id: "dv", label: Locale("MENU_DV"), icon: "car-rear" },
       { id: "admincar", label: Locale("MENU_ADMINCAR"), icon: "car-side" },
@@ -186,6 +191,9 @@ export async function openMenu(): Promise<void> {
     case "panel":
     case "bans":
     case "npc":
+    case "god":
+    case "invisible":
+    case "tpback":
       return run(picked);
   }
 }

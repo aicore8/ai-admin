@@ -137,6 +137,16 @@ function runAction(
         : "ERR_ILLEGAL_VALUE";
     case "npc":
       return actions.npc(source);
+    case "freezePlayer":
+      return actions.freezePlayer(source, who);
+    case "sendback":
+      return actions.sendback(source, who);
+    case "god":
+      return actions.god(source);
+    case "invisible":
+      return actions.invisible(source);
+    case "tpback":
+      return actions.tpback(source);
     default: {
       const _exhaustive: never = action;
       return _exhaustive;

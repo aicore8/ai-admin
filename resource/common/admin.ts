@@ -29,6 +29,10 @@ export const EVENTS = {
   warned: "ai-admin:client:warned",
   /** Client callback (server asks the admin): (netId) -> AdminCarRead | null the vehicle's model name and props (/admincar). */
   readVehicle: "ai-admin:client:readVehicle",
+  /** Server -> admin: (on: boolean) god mode on or off. */
+  god: "ai-admin:client:god",
+  /** Server -> admin: (on: boolean) invisible on or off. */
+  invisible: "ai-admin:client:invisible",
 } as const;
 
 /** What the quick menu asks the server to do; the commands run the same actions. */
@@ -57,6 +61,11 @@ export const MENU_ACTIONS = [
   "paycheck",
   "illegal",
   "npc",
+  "freezePlayer",
+  "sendback",
+  "god",
+  "invisible",
+  "tpback",
 ] as const;
 export type MenuAction = (typeof MENU_ACTIONS)[number];
 export const isMenuAction = (v: unknown): v is MenuAction =>
