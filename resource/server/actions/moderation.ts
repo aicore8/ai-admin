@@ -34,6 +34,10 @@ function freeze(source: number): void {
   FreezeEntityPosition(ped, true);
   const vehicle = GetVehiclePedIsIn(ped, false);
   if (vehicle && GetPedInVehicleSeat(vehicle, -1) === ped) {
+    // Moved into another vehicle as driver: the one before is let go.
+    const before = frozen.get(source) ?? 0;
+    if (before && before !== vehicle && DoesEntityExist(before))
+      FreezeEntityPosition(before, false);
     FreezeEntityPosition(vehicle, true);
     frozen.set(source, vehicle);
   }
