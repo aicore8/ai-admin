@@ -1,4 +1,4 @@
-import { isOnline, notify, PlayerMap } from "@aicore8/lib/server";
+import { every, isOnline, notify, PlayerMap } from "@aicore8/lib/server";
 import { Locale } from "common";
 import { EVENTS, type TeleportPoint } from "common/admin";
 import { actionLog } from "../actionLog";
@@ -11,7 +11,16 @@ import type { Result } from "./result";
  * them while the server says so), and a way back from the last admin teleport: `tpback` for the admin,
  * `sendback` for a player who was brought.
  */
-const frozen = new PlayerMap<true>();
+const frozen = new PlayerMap<true>({ onDrop: () => hold.set(frozen.size > 0) });
+/** A respawn makes a new ped: the freeze is put on it again once a second, only while someone is frozen. */
+const hold = every(
+  1000,
+  () => {
+    for (const source of frozen.keys())
+      FreezeEntityPosition(GetPlayerPed(String(source)), true);
+  },
+  { active: false, name: "admin freeze" },
+);
 const god = new PlayerMap<true>();
 const invisible = new PlayerMap<true>();
 /** Where each player stood before the last admin teleport that moved them. */
@@ -33,13 +42,16 @@ export const moderationActions = {
   freezePlayer(source: number, target: number): Result {
     if (target === source || !isOnline(target)) return "ERR_TARGET";
     const on = toggle(frozen, target);
+    hold.set(frozen.size > 0);
     FreezeEntityPosition(GetPlayerPed(String(target)), on);
     notify(target, Locale(on ? "NOTIFY_FROZEN" : "NOTIFY_UNFROZEN"), "info");
-    notify(
-      source,
-      Locale(on ? "NOTIFY_FROZE" : "NOTIFY_UNFROZE", target),
-      "success",
-    );
+    // From the console the command line itself is the answer.
+    if (source > 0)
+      notify(
+        source,
+        Locale(on ? "NOTIFY_FROZE" : "NOTIFY_UNFROZE", target),
+        "success",
+      );
     actionLog(on ? "froze a player" : "unfroze a player", source, target);
     return null;
   },
