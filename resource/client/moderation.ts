@@ -1,5 +1,6 @@
 import { cache, every, onServerEvent, onStop } from "@aicore8/lib/client";
 import { EVENTS } from "common/admin";
+import { holds } from "./holds";
 import { noclip } from "./noclip/toggle";
 
 /**
@@ -10,7 +11,6 @@ import { noclip } from "./noclip/toggle";
  */
 let godOn = false;
 let hidden = false;
-let frame: number | null = null;
 
 function applyGod(on: boolean): void {
   SetEntityInvincible(cache.ped, on);
@@ -37,14 +37,22 @@ function setHidden(on: boolean): void {
   hideJob.set(on);
   if (on) {
     hide();
-    frame ??= setTick(() => SetEntityLocallyVisible(cache.ped));
   } else {
     SetEntityVisible(cache.ped, true, false);
     ResetEntityAlpha(cache.ped);
-    if (frame !== null) clearTick(frame);
-    frame = null;
   }
+  frame.set(on);
 }
+
+const frame = every(0, () => SetEntityLocallyVisible(cache.ped), {
+  active: false,
+  name: "admin invisible draw",
+});
+
+holds.reapply = () => {
+  if (godOn) applyGod(true);
+  if (hidden) hide();
+};
 
 onServerEvent(EVENTS.god, { args: ([on]) => [on === true] as const }, (on) => {
   godOn = on;

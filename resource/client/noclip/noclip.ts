@@ -26,6 +26,7 @@ import {
   SWITCH_VIEW,
   TO_GROUND,
 } from "./controls";
+import { holds } from "../holds";
 import { holdInFlight, putOnGround, releaseEntity } from "./entity";
 import { adjustSpeed, speedMultiplier } from "./speed";
 
@@ -99,6 +100,7 @@ export class Noclip {
     SetUserRadioControlEnabled(true);
     if (this.inVehicle) SetVehicleEngineOn(this.entity, true, true, false);
     releaseEntity(this.entity, this.ped);
+    holds.reapply();
     putOnGround(this.entity, this.inVehicle);
     // Invincible until the fall is over.
     const entity = this.entity;
@@ -110,6 +112,7 @@ export class Noclip {
       if (!down && DoesEntityExist(entity)) return;
       this.stopLanding();
       SetEntityInvincible(entity, false);
+      holds.reapply();
       landed();
     });
   }
@@ -125,6 +128,7 @@ export class Noclip {
       releaseEntity(this.entity, this.ped);
       SetEntityInvincible(this.entity, false);
     }
+    holds.reapply();
     SetUserRadioControlEnabled(true);
   }
 

@@ -1,4 +1,10 @@
-import { every, isOnline, notify, PlayerMap } from "@aicore8/lib/server";
+import {
+  every,
+  isOnline,
+  notify,
+  onCharacter,
+  PlayerMap,
+} from "@aicore8/lib/server";
 import { Locale } from "common";
 import { EVENTS, type TeleportPoint } from "common/admin";
 import { actionLog } from "../actionLog";
@@ -11,13 +17,39 @@ import type { Result } from "./result";
  * them while the server says so), and a way back from the last admin teleport: `tpback` for the admin,
  * `sendback` for a player who was brought.
  */
-const frozen = new PlayerMap<true>({ onDrop: () => hold.set(frozen.size > 0) });
+/** Frozen players with the vehicle frozen with them (0 = none). */
+const frozen = new PlayerMap<number>({
+  onDrop: (_source, vehicle) => {
+    if (vehicle && DoesEntityExist(vehicle))
+      FreezeEntityPosition(vehicle, false);
+    hold.set(frozen.size > 0);
+  },
+});
+
+/** Freezes the ped and the vehicle it drives (a ped in a vehicle is attached to it: freezing the ped alone lets it drive on). */
+function freeze(source: number): void {
+  const ped = GetPlayerPed(String(source));
+  if (!ped) return;
+  FreezeEntityPosition(ped, true);
+  const vehicle = GetVehiclePedIsIn(ped, false);
+  if (vehicle && GetPedInVehicleSeat(vehicle, -1) === ped) {
+    FreezeEntityPosition(vehicle, true);
+    frozen.set(source, vehicle);
+  }
+}
+
+function unfreeze(source: number): void {
+  const vehicle = frozen.get(source) ?? 0;
+  frozen.delete(source);
+  const ped = GetPlayerPed(String(source));
+  if (ped) FreezeEntityPosition(ped, false);
+  if (vehicle && DoesEntityExist(vehicle)) FreezeEntityPosition(vehicle, false);
+}
 /** A respawn makes a new ped: the freeze is put on it again once a second, only while someone is frozen. */
 const hold = every(
   1000,
   () => {
-    for (const source of frozen.keys())
-      FreezeEntityPosition(GetPlayerPed(String(source)), true);
+    for (const source of frozen.keys()) freeze(source);
   },
   { active: false, name: "admin freeze" },
 );
@@ -25,6 +57,9 @@ const god = new PlayerMap<true>();
 const invisible = new PlayerMap<true>();
 /** Where each player stood before the last admin teleport that moved them. */
 const before = new PlayerMap<TeleportPoint>();
+
+// A spot belongs to the character that stood there: a switch forgets it.
+onCharacter({ unloaded: (source) => before.delete(source) });
 
 /** Called by every admin teleport just before it moves `who`. */
 export function rememberBefore(who: number): void {
@@ -41,9 +76,12 @@ function toggle(map: PlayerMap<true>, source: number): boolean {
 export const moderationActions = {
   freezePlayer(source: number, target: number): Result {
     if (target === source || !isOnline(target)) return "ERR_TARGET";
-    const on = toggle(frozen, target);
+    const on = !frozen.has(target);
+    if (on) {
+      frozen.set(target, 0);
+      freeze(target);
+    } else unfreeze(target);
     hold.set(frozen.size > 0);
-    FreezeEntityPosition(GetPlayerPed(String(target)), on);
     notify(target, Locale(on ? "NOTIFY_FROZEN" : "NOTIFY_UNFROZEN"), "info");
     // From the console the command line itself is the answer.
     if (source > 0)
