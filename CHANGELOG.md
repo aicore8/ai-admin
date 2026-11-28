@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.5.0](https://github.com/aicore8/ai-admin/compare/v0.4.1...v0.5.0) (2026-11-28)
+
+
+### New Features
+
+* freeze a player, god mode, invisible, tpback and sendback ([e15ebdf](https://github.com/aicore8/ai-admin/commit/e15ebdf0537a04adf426bb924da4769b65fee1d2))
+
+
+### Bug Fixes
+
+* invisible and freeze held through respawn and noclip, no console notify ([c99ae35](https://github.com/aicore8/ai-admin/commit/c99ae352671f90f9b4521bcab381f518eebce6df))
+* **moderation:** a frozen driver moved to another vehicle releases the first ([2b2afa7](https://github.com/aicore8/ai-admin/commit/2b2afa785dcc8b49d93f35cf63761e04ad490e08))
+* **moderation:** freeze the driven vehicle, reapply god and invisible after noclip, forget spots on character switch ([863b4ed](https://github.com/aicore8/ai-admin/commit/863b4ed0c19de3639220774133a8f3e4ccb7f380))
+* **moderation:** god and invisible end when the admin rank is taken away ([eafeaff](https://github.com/aicore8/ai-admin/commit/eafeaff4f9a9245ff7b0b318f65bf9df6a77331a))
+* **moderation:** the command's own ACE also keeps god / invisible ([1776f3e](https://github.com/aicore8/ai-admin/commit/1776f3ec60268929deaafb515638589b19d5202d))
+
 ## [0.4.1](https://github.com/aicore8/ai-admin/compare/v0.4.0...v0.4.1) (2026-11-18)
 
 
