@@ -1,6 +1,6 @@
 # ai-admin
 
-Admin tools: noclip, teleports (waypoint, coordinates, to / from players), heal and revive, vehicle spawn and delete, announcements and player warnings, weather and time, and a quick menu (F9) through ai-lib's menu. Depends on ai-core (ACE `ai.admin`, menu, input, notifications, logs, admin panel); heal / revive through ai-core's medical layer (lib `medical`, whatever death script runs); vehicle keys go through ai-core's key layer (lib `vehicleKeys`).
+Admin tools: noclip, teleports (waypoint, coordinates, to / from players), heal and revive, vehicle spawn and delete, announcements and player warnings, weather and time, and a quick menu (F9) through ai-lib's menu. Depends on ai-core (ACE `ai.admin`, notifications, logs, admin panel) and ai-lib's UI (menu and input); heal / revive through ai-core's medical layer (lib `medical`, whatever death script runs); vehicle keys go through ai-core's key layer (lib `vehicleKeys`).
 
 ## Decisions
 
