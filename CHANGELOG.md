@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1](https://github.com/aicore8/ai-admin/compare/v0.5.0...v0.5.1) (2026-12-22)
+
+
+### Documentation
+
+* menus, prompts and progress come from ai-lib ([faa1479](https://github.com/aicore8/ai-admin/commit/faa1479ecc0de5726dbfbbec2c6f1e277ac4e83d))
+* **rules:** match the note to the current code ([c343d64](https://github.com/aicore8/ai-admin/commit/c343d649656716b29d2d7183d401d806d56e4b41))
+
 ## [0.5.0](https://github.com/aicore8/ai-admin/compare/v0.4.1...v0.5.0) (2026-11-28)
 
 
